@@ -2,6 +2,8 @@
 
 **Preprint · December 2026** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [PDF](paper/main.pdf) · [LaTeX](paper/main.tex)
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25706611)
+
 We give a negative answer over the two-element field. A countable transitive oligomorphic structure has a non-Noetherian free permutation module already in degree one. The language has unbounded arity. This is not the finite-language homogeneity question.
 
 **Problem source:** [LICS 2026 · Yang, Bojańczyk and Klin, §9, first question (p. 82:25)](https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/LIPIcs.LICS.2026.82/LIPIcs.LICS.2026.82.pdf#page=25). This is follow-up work on an open question, not a paper accepted at the source conference.
