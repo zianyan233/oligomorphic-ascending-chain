@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An oligomorphic permutation module with an infinite ascending chain},pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\lin}{\operatorname{Lin}}
+\newcommand{\len}[1]{\lvert #1\rvert}
+\title{An oligomorphic permutation module\\with an infinite ascending chain}
+\author{Yuanhongde Wang\\[-2pt]\small \href{https://orcid.org/0009-0002-0915-1481}{ORCID: 0009-0002-0915-1481}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a countably infinite relational structure whose automorphism group
+is transitive and has finitely many orbits on each finite power, but whose
+permutation module over the two-element field is not Noetherian.
+The construction arranges for new linear dependencies to appear at successive
+levels of a tower of quotients. A lower bound on the length of a new dependency
+makes all sufficiently late levels invisible to any fixed number of atoms.
+This gives a negative answer to the first question in Section~9 of
+Yang, Boja\'nczyk and Klin.
+\end{abstract}
+
+\section{The question}
+Write $\lin_{\F}X$ for the free vector space on a set $X$, with basis
+$(e_x)_{x\in X}$. A permutation acts by permuting this basis. A group on $X$
+is \emph{oligomorphic} if it has finitely many orbits on $X^d$ for every
+positive integer $d$. By \cite[Theorem 4.4]{ybk}, the ascending chain property
+over a field requires that, for every $d$, the corresponding free space on
+$X^d$ have no infinite strictly increasing chain of invariant subspaces.
+The first question in \cite[Section 9]{ybk} asks whether all oligomorphic
+structures have this property; see also \cite[Question 2]{ce} as cited there.
+
+\begin{theorem}\label{thm}
+There is a countably infinite structure on $X$ in a countable relational
+language, with transitive oligomorphic automorphism group $G$, for which
+$\lin_{\F}X$ contains a chain
+\[
+0=S_0\subsetneq S_1\subsetneq S_2\subsetneq\cdots
+\]
+of $G$-invariant subspaces. Each $S_n$ is spanned by at most $n$ orbits.
+\end{theorem}
+
+The power $d$ stays equal to one. It is the number of basis vectors in a
+witness that grows. In particular, we need an ascending chain, not just a
+failure of finite length witnessed by a descending chain. The language has
+unbounded arity. We make no claim about homogeneous structures in a finite
+relational language.
+
+\section{Towers and amalgamation}
+A length on a vector space over $\F$ takes values in $\N=\{0,1,\ldots\}$,
+vanishes exactly at zero and satisfies $|x+y|\le |x|+|y|$. A finite tower
+is a sequence $E_0\xrightarrow{p_0}E_1\xrightarrow{p_1}\cdots$ of finite
+spaces with length, eventually constant with identity maps. Each map $p_i$
+is linear and onto. We require
+\begin{equation}\label{eq}
+ |y|=\min_{p_i x=y}|x|,\qquad
+ x\in\ker p_i\setminus\{0\}\ \Longrightarrow\ |x|\ge i+2.
+\end{equation}
+An embedding consists of linear isometric injections commuting with all
+maps. We identify a tail of isometric isomorphisms with a constant tail by
+transport of structure. There are countably many isomorphism types of finite
+towers and finitely many embeddings between any two, since an embedding is
+determined at level zero.
+
+Two elementary consequences of \eqref{eq} will be used repeatedly.
+If $p_i x=p_i y$ and $|x|+|y|<i+2$, then $x=y$, by applying the kernel bound
+to $x+y$. If $2|x|<i+2$, then $|p_i x|=|x|$: compare $x$ with a shortest
+lift of its image.
+
+\begin{lemma}\label{amalg}
+Every diagram of finite towers $B\leftarrow A\rightarrow C$ with embedding
+arrows admits an amalgam by embeddings.
+\end{lemma}
+\begin{proof}
+Identify the two copies of $A$ in the notation. Put
+\[
+ D_i=(B_i\oplus C_i)/\{(a,a):a\in A_i\},\qquad
+ |[b,c]|=\min_{a\in A_i}(|b+a|+|c+a|).
+\]
+The minimum ranges over the whole coset. It vanishes only on the zero
+coset, and adding minimizing representatives gives the triangle inequality.
+The inclusion of $B_i$ is isometric since $|b|\le |b+a|+|a|$ and equality
+is attained at $a=0$ in the minimum for $[b,0]$. The other side is symmetric.
+
+The component maps induce a map $q_i:D_i\to D_{i+1}$ by commutativity.
+Projecting a minimizing representative cannot increase cost. Conversely,
+lift the two entries of a minimizing representative upstairs separately
+without increasing either length. This proves surjectivity and the quotient
+length formula.
+
+Suppose $q_i[b,c]=0$ and choose a minimizing representative with
+$|b|+|c|<i+2$. The images of $b,c$ come from the same $a'\in A_{i+1}$.
+Lift $a'$ \emph{inside $A$} to $a\in A_i$ of length
+$|a|=|a'|\le\min(|b|,|c|)$. In $B_i$ the vectors $b,a$ have equal image
+and total length at most $|b|+|c|$, so $b=a$. Likewise $c=a$ in $C_i$.
+Thus $[b,c]=0$. This proves the kernel bound even for cancellation between
+the two sides. Once all three towers are constant, the embeddings between
+their tails are constant as well, so the amalgam is eventually constant.
+\end{proof}
+
+\section{A countable tower and its unit vectors}
+Build a nested sequence of finite towers starting with the zero tower.
+Its union $U$ will have the extension property: given finite towers and
+embeddings $e:A\to B$, $f:A\to U$, there is an embedding $h:B\to U$
+with $he=f$. Here and below length and all arrows on the union are inherited
+from the stages. In particular \eqref{eq} persists: a shortest lift already
+exists at a stage containing the target, and a shorter lift would contradict
+nonexpansion at a later finite stage.
+
+For details, at each stage $T_j$ enumerate the requests $(A,B,e,f)$ with
+$f:A\to T_j$, using representatives up to isomorphism. In round $s$,
+handle the first $s+1$ requests, or all if fewer, of each list with
+$j\le s$. For each request amalgamate the current tower with $B$ over $A$
+using Lemma~\ref{amalg}, identifying the old tower with its embedded image.
+The last tower of the round is $T_{s+1}$. Every finite tower embedded in
+the union lies in some stage: put its finite level-zero image in that stage
+and use surjectivity of its own arrows. Thus all requests are met.
+Taking $A=0$ gives universality.
+
+An isomorphism of finite subtowers that are themselves objects of our
+class extends to an automorphism of $U$. Indeed, enlarge its domain to a
+finite stage containing also the next desired element, and use the extension
+property to extend the map. Do the same for the inverse. Enumerating the
+countable disjoint union of levels in both directions gives the result.
+No assertion that arbitrary subspaces form objects of the class is needed.
+
+Let $X=\{x\in U_0:|x|=1\}$ and write $\pi_i:U_0\to U_i$ for the composite,
+with $\pi_0$ the identity. Constant Hamming spaces of arbitrarily large
+dimension embed, so $X$ is countably infinite. Let $H$ be the permutation
+group induced on $X$ by tower automorphisms.
+
+\begin{lemma}\label{olig}
+The group $H$ is oligomorphic and transitive.
+\end{lemma}
+\begin{proof}
+For $x_1,\ldots,x_d\in X$ set $W_i=\langle\pi_i x_j:1\le j\le d\rangle$.
+All elements of $W_i$ have length at most $d$, since each coefficient is
+zero or one. The map onto $W_{i+1}$ is an isometric isomorphism for
+$i\ge L=2d$ by the two consequences of \eqref{eq}.
+
+The spaces $W_i$ alone need not have quotient lengths at earlier levels.
+Put $F_i=W_i$ for $i\ge L$. Descending from $L-1$ to zero, choose in $U_i$
+a lift $t_y$ of length $|y|$ for every $y\in F_{i+1}$ and set
+\[
+ F_i=\langle W_i,\ t_y\ (y\in F_{i+1})\rangle .
+\]
+Its image is exactly $F_{i+1}$ and the chosen lifts give the required
+quotient length. The kernel bound is inherited. After identifying the
+isometric tail this is a finite tower containing the marked tuple.
+
+Set $D_L=B_L=d$ and recursively define
+$D_i=d+2^{D_{i+1}}$ and $B_i=d+2^{D_{i+1}}B_{i+1}$.
+Counting the displayed generators and summing their lengths bounds
+$\dim F_i$ by $D_i$ and every length in $F_i$ by $B_i$. Thus for fixed $d$
+only finitely many marked isomorphism types occur: the operations, lengths,
+arrows and marks through level $L$ have finite tables of bounded size,
+and the tail adds no data up to isomorphism. Isomorphic marked towers
+give tuples in the same orbit by the extension argument. This proves
+oligomorphy without requiring canonical choices of lifts.
+
+Finally, a vector of length one keeps length one at every step: its image
+cannot vanish by \eqref{eq}. Hence every such vector spans an isometric
+one-dimensional tower, and the same extension argument gives transitivity.
+\end{proof}
+
+\section{Making the kernels invariant}
+For each $m\ge1$ and $0\le i\le m$ introduce an $m$-ary relation on $X$:
+\[
+ R_{m,i}(a_1,\ldots,a_m)\quad\Longleftrightarrow\quad
+                 \sum_{j=1}^m\pi_i a_j=0.
+\]
+Let $G$ be the full automorphism group of this structure. Since $H\le G$,
+Lemma~\ref{olig} gives transitivity and oligomorphy for $G$. We do not
+assume that every element of $G$ lifts to a tower automorphism.
+
+On $M=\lin_{\F}X$ define $T_i(e_a)=\pi_i a$ by linear extension and put
+$K_i=\ker T_i$. Each vector has finite support and is fixed by the pointwise
+stabilizer of that support. The basis is one orbit. The equality
+$T_{i+1}=p_iT_i$ implies $K_i\subseteq K_{i+1}$. For a vector supported on
+$m>0$ atoms, its image has length at most $m$ at every level. From level
+$m$ onward a nonzero image cannot become zero, by \eqref{eq}. Consequently
+membership in $K_i$ is tested exactly by $R_{m,\min(i,m)}$ on the support
+in any order. This proves invariance under the full group, including the
+trivial case of the zero vector.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Fix $n\ge0$ and put $r=n+2$. Use the Hamming space $\F^r$ at levels
+zero through $n$ with identity arrows between them. At arrow $n$ quotient
+by the line generated by the all-ones vector $\mathbf 1$. Give the quotient
+the length $\min(\mathrm{wt}(v),r-\mathrm{wt}(v))$ on the class of $v$,
+and keep it constant thereafter. This is a quotient length by minimization
+over the two representatives; the only nonzero kernel vector has length
+$r=n+2$. Hence the tower embeds in $U$.
+
+Its standard basis at level zero gives distinct $a_1,\ldots,a_r\in X$.
+Set $u_n=\sum_j e_{a_j}$. Then $T_n u_n$ is the embedded nonzero
+$\mathbf 1$, whereas $T_{n+1}u_n=0$. These witnesses all live in the
+same module by universality. Now put
+\[
+ S_n=\operatorname{span}_{\F}\bigcup_{j<n}G u_j .
+\]
+For $j<n$, invariance gives $Gu_j\subseteq K_{j+1}\subseteq K_n$.
+Thus $S_n\subseteq K_n$ but $u_n\in S_{n+1}\setminus K_n$, as required.
+\end{proof}
+
+\paragraph{Verification and disclosure.}
+AI tools assisted the construction, exposition and checks. The argument
+above is a paper proof. The companion Lean file checks local length and
+lifting lemmas and the final chain implication under its stated hypotheses.
+It does not construct the limit, prove oligomorphy or instantiate the
+witnesses. Finite computations are regression tests only.
+
+\begin{thebibliography}{9}
+\bibitem{ce} A.~R. Camina and D.~M. Evans.
+Some infinite permutation modules. \emph{Q. J. Math.} 42 (1991), 15--26.
+\href{https://doi.org/10.1093/qmath/42.1.15}{doi:10.1093/qmath/42.1.15}.
+\bibitem{ybk} J. Yang, M. Boja\'nczyk and B. Klin.
+The finite length property of the Rado graph and friends.
+In \emph{LICS 2026}, LIPIcs 380, 82:1--82:27.
+\href{https://doi.org/10.4230/LIPIcs.LICS.2026.82}{doi:10.4230/LIPIcs.LICS.2026.82}.
+\end{thebibliography}
+\end{document}
